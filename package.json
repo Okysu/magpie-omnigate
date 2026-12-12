@@ -1,0 +1,17 @@
+{
+  "name": "magpie-omnigate",
+  "version": "0.1.0",
+  "description": "OmniGate provider, model discovery and quota windows for Magpie",
+  "license": "MIT",
+  "type": "module",
+  "main": "./magpie/omnigate.mjs",
+  "exports": "./magpie/omnigate.mjs",
+  "files": ["magpie/omnigate.mjs", "presets/omnigate-models.json"],
+  "scripts": {
+    "test": "node --test test/magpie.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Okysu/magpie-omnigate.git"
+  }
+}
