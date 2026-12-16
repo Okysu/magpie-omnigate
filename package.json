@@ -1,14 +1,14 @@
 {
   "name": "magpie-omnigate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OmniGate provider, model discovery and quota windows for Magpie",
   "license": "MIT",
   "type": "module",
   "main": "./magpie/omnigate.mjs",
   "exports": "./magpie/omnigate.mjs",
-  "files": ["magpie/omnigate.mjs", "presets/omnigate-models.json"],
+  "files": ["magpie/omnigate.mjs", "magpie/transport.js", "presets/omnigate-models.json"],
   "scripts": {
-    "test": "node --test test/magpie.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "repository": {
     "type": "git",
