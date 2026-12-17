@@ -1,6 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { gunzipSync } from "node:zlib";
+import { gunzipSync, gzipSync } from "node:zlib";
+import { zipped } from "../magpie/transport.js";
+
+test("long uploads use denser gzip without changing JSON bytes", async () => {
+  const body = Buffer.from(JSON.stringify({ input: "中文 prompt ".repeat(15000) }));
+  const headers = new Headers({ "content-type": "application/json" });
+  const result = await zipped({ body }, headers);
+  assert.deepEqual(gunzipSync(result.body), body);
+  assert.ok(result.body.length < gzipSync(body, { level: 1 }).length);
+});
 import { probeNodes, providerFetch } from "../magpie/transport.js";
 
 test("API probes are anonymous and reject a proxy 404", async t => {

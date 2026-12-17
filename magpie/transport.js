@@ -43,7 +43,10 @@ export async function zipped(init, headers) {
       || !(typeof body === "string" || body instanceof Uint8Array)) return init;
   const bytes = typeof body === "string" ? Buffer.from(body) : body;
   if (bytes.length < 1024) return init;
-  const data = await compress(bytes, { level: 1 });
+  // Spend a few extra milliseconds on typical long prompts. Keep very
+  // large attachments on the fast path to limit worker-pool contention.
+  const level = bytes.length >= 64 * 1024 && bytes.length <= 2 * 1024 * 1024 ? 5 : 1;
+  const data = await compress(bytes, { level });
   if (data.length >= bytes.length) return init;
   headers.delete("content-length");
   headers.set("content-encoding", "gzip");
